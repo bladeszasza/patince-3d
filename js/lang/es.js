@@ -3,7 +3,7 @@ go_tour:'Empezar la visita',go_free:'Mirar libremente',go_walk:'Pasear por dentr
 view:'Modelo 3D de la iglesia',home:'Volver al inicio',brand:'Patince',brand2:'Iglesia de San Wendelino',views:'Vistas',m_free:'Explorar',m_tour:'Visita',m_walk:'Paseo',m_book:'¿Qué sabemos?',lang:'Idioma',tools:'Herramientas',
 t_roof:'Levantar el tejado',t_cut:'Corte',t_dig:'Bajo el suelo',t_ghost:'¿Qué hubo antes aquí?',t_build:'Constrúyela',t_ev:'¿Qué está probado?',t_pins:'Puntos',t_snd:'Sonido',hour:'Hora del día',
 ev0:'Sigue en pie',ev1:'Descubierto entre 2021 y 2023',ev2:'Reconstrucción',g_ima:'¿Oratorio?',g_szentely:'¿Santuario?',g_torony:'¿Torre?',b_label:'Obra',b_play:'Otra vez',
-close:'Cerrar',c_next:'Punto siguiente',prev:'Atrás',next:'Siguiente',play:'Reproducir',pause:'Pausa',say:'Leer en voz alta',exit:'Salir',walk_x:'Terminar el paseo',w_in:'Entrar',w_out:'Ir a la puerta',eras:'Épocas',
+close:'Cerrar',c_next:'Punto siguiente',prev:'Atrás',next:'Siguiente',play:'Reproducir',pause:'Pausa',say:'Escuchar',exit:'Salir',walk_x:'Terminar el paseo',w_in:'Entrar',w_out:'Ir a la puerta',eras:'Épocas',
 hint_k:'Andar: flechas o W A S D. Mirar: arrastra el ratón. Correr: Mayús.',hint_t:'Andar: el círculo de abajo a la izquierda. Mirar: desliza el dedo por la imagen.',
 v0:'Visible hoy',v1:'Excavado',v2:'Reconstrucción',v3:'Conocido por fuentes',v4:'Hipótesis',src:'Fuente:',sure:'Lo seguro',ours:'Lo que hemos añadido',score:'%1 de %2 respuestas correctas',
 dig_t:'Bajo el suelo',dig_b:'Entre 2021 y 2023 los arqueólogos miraron también debajo de la iglesia. Hallaron piedras romanas, una capa quemada, huesos y cerámica de hace seis mil años. Los hallazgos son reales, pero su posición exacta aquí es aproximada.',

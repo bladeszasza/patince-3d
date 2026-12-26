@@ -46,7 +46,7 @@ function endTr(){const{a,b,va,vb}=tr;if(!tr.mid)shared(b);a.g.visible=false;a.u.
 function stepTr(dt){tr.t+=dt/tr.d;const k=Math.min(1,tr.t),h=-2.4+Math.pow(k,1.5)*20,{a,b,va,vb}=tr;a.u.uGone.value=h;b.u.uCome.value=h;if(va!==vb)(va?mu.uGone:mu.uCome).value=h;G.uMix.value=smooth(0,.7,k);A.low=lerp(tr.low0,b.lv.g,smooth(0,.6,k));if(!tr.mid&&k>.28){tr.mid=true;shared(b)}if(k>=1)endTr()}
 // ---------- kamera
 const shade=$('shade');const aspect=()=>innerWidth/innerHeight;
-function fit(c,t){const p=V(c),q=V(t);if(!inside(p)&&!(S.view==='dig'&&p.y<3)&&aspect()<1)p.sub(q).multiplyScalar(lerp(1.5,1,clamp((aspect()-.45)/.55))).add(q);if(!inside(p))p.y=Math.max(p.y,height(p.x,p.z,A.low)+.6);return[p,q]}
+function fit(c,t){const p=V(c),q=V(t);if(!inside(p)&&!(S.view==='dig'&&p.y<3)&&aspect()<1)p.sub(q).multiplyScalar(lerp(1.66,1,clamp((aspect()-.45)/.55))).add(q);if(!inside(p))p.y=Math.max(p.y,height(p.x,p.z,A.low)+.6);return[p,q]}
 function flyTo(c,t,ms=1700){return new Promise(res=>{if(fly)fly.res();const[p,q]=fit(c,t),p0=cam.position.clone(),q0=walker.on||S.mode==='walk'?p0.clone().add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(4)):ctl.target.clone();const open=S.cut||S.roof||S.view&&S.view!=='build'&&S.view!=='torony';if(calm||(inside(p0)!==inside(p)&&!open)){fly={blink:0,p,q,res,done:false};shade.classList.add('on');return}
     const a0=Math.atan2(p0.z,p0.x),a1=Math.atan2(p.z,p.x),out=!inside(p0)&&!inside(p)&&Math.hypot(p0.x,p0.z)>5&&Math.hypot(p.x,p.z)>5;let da=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));fly={p0,q0,p,q,a0,da,r0:Math.hypot(p0.x,p0.z),r1:Math.hypot(p.x,p.z),out,t:0,d:ms/1000*(1+Math.abs(da)*.22),res}})}
 function stepFly(dt){const f=fly;if(f.blink!=null){f.blink+=dt;if(!f.done&&f.blink>.28){f.done=true;cam.position.copy(f.p);ctl.target.copy(f.q);cam.lookAt(f.q);dirty=3}if(f.blink>.42){shade.classList.remove('on');fly=null;f.res()}return}
@@ -62,7 +62,7 @@ function paintTools(){press('t-roof',S.roof);press('t-cut',S.cut);press('t-dig',
 let bRun=null;
 async function setView(v,{fly:go=true,card=true}={}){const old=S.view;S.view=v;ghosts.show(GHOSTS.includes(v)?v:null);bRun=null;if(old==='build'&&v!=='build')A.build=1.2;
   if(v==='dig'||v==='ima'||v==='szentely'){S.roof=S.cut=false;await setEra('ma')}else if(v==='torony'||v==='build'){S.roof=S.cut=false;await setEra('r50')}if(S.view!==v)return;
-  if(v==='build'){A.build=0;bRun=0}paintTools();pinsFor();closeCard();if(!v)return;const D={dig:[[-5.6,4.4,7.6],[.7,-.6,1.2]],build:[[-7.4,4.4,13.4],[-.1,2.5,0]]};if(v==='dig'){if(go)flyTo(...D.dig);if(card)openText(UI.dig_t,UI.dig_b,1)}else if(v==='build'){if(go)flyTo(...D.build)}else{const s=SPOTS.find(s=>s.id===({torony:'nyugtorony'}[v]||v));if(go)flyTo(s.cam,s.to);if(card)openSpot(s,false)}}
+  if(v==='build'){A.build=0;bRun=0}paintTools();pinsFor();closeCard();if(!v)return;const D={dig:aspect()<.8?[[-6.4,6.6,8.8],[.3,-1.1,1.2]]:[[-5.6,4.4,7.6],[.7,-.6,1.2]],build:[[-7.4,4.4,13.4],[-.1,2.5,0]]};if(v==='dig'){if(go)flyTo(...D.dig);if(card)openText(UI.dig_t,UI.dig_b,1)}else if(v==='build'){if(go)flyTo(...D.build)}else{const s=SPOTS.find(s=>s.id===({torony:'nyugtorony'}[v]||v));if(go)flyTo(s.cam,s.to);if(card)openSpot(s,false)}}
 const inEra=()=>S.view&&S.view!=='build';
 // ---------- pontok
 let pins=[];const layer=$('pins');
@@ -115,7 +115,7 @@ const free=()=>S.mode==='free'||S.mode==='walk';
 $('t-open').onclick=()=>{const o=$('tools').classList.toggle('open');$('t-open').setAttribute('aria-expanded',o);if(o)closeCard()};const shut=()=>{if(small()){$('tools').classList.remove('open');$('t-open').setAttribute('aria-expanded','false')}};
 const needFree=async()=>{if(S.mode==='walk')await setMode('free')};
 $('t-roof').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.roof=!S.roof;if(S.roof){if(S.era==='rom')await setEra('r50');S.cut=false;closeCard();flyTo([.35,14.2,5.4],[.75,.9,.05])}else flyTo(HOME.cam,HOME.to);pinsFor();paintTools()};
-$('t-cut').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.cut=!S.cut;S.roof=false;closeCard();flyTo(...(S.cut?[[.9,2.9,11.4],[.9,2.3,0]]:[HOME.cam,HOME.to]));pinsFor();paintTools()};
+$('t-cut').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.cut=!S.cut;S.roof=false;closeCard();flyTo(...(S.cut?aspect()<.8?[[.75,3,13.4],[.75,2.1,0]]:[[.9,2.9,11.4],[.9,2.3,0]]:[HOME.cam,HOME.to]));pinsFor();paintTools()};
 const toggle=v=>async()=>{await needFree();shut();if(S.view===v||v==='ima'&&GHOSTS.includes(S.view)){await setView(null);flyTo(HOME.cam,HOME.to)}else await setView(v)};
 $('t-dig').onclick=toggle('dig');$('t-ghost').onclick=toggle('ima');$('t-build').onclick=toggle('build');for(const b of $('ghosts').children)b.onclick=()=>setView(b.dataset.g);
 $('t-ev').onclick=()=>{S.ev=!S.ev;shut();paintTools()};$('t-pins').onclick=()=>{S.pins=!S.pins;paintTools()};$('t-snd').onclick=()=>{snd.on?snd.stop():snd.start();if(snd.on&&S.era!=='rom'&&S.era!=='ma')snd.bell(3);paintTools()};

@@ -5,7 +5,7 @@ Interactive, walkable 3D model of the Romanesque church of St Wendelin in Patinc
 **Open it: <https://bladeszasza.github.io/patince-3d/>**
 
 - Five periods: around 1150, the roofless ruin around 1600, the Baroque church of 1776, the yellow church of 2015, and today
-- Guided tour with 12 stops, a walk inside and outside, time of day with real sun positions, and a building sequence
+- Guided tour with 12 stops, a walk inside and outside, time of day with the sun path of about 21 April, and a building sequence
 - Lift the roof, cut the church open, or look under the floor at the excavated layers
 - "What is the evidence?" colours the model: still standing, uncovered in 2021–2023, reconstruction
 - Unproven earlier buildings appear only as transparent shapes
@@ -20,7 +20,7 @@ Nothing published so far supports that. The specialist description on [apsida.sk
 
 The idea probably comes from press interviews. The restorer thinks an early Christian house of prayer stood here before the church. The archaeologist says nothing certain can be claimed until excavation proves it. We found no scholarly publication of the excavation.
 
-What does hold: it is one of the oldest and smallest Romanesque churches still standing in southern Slovakia. According to [Napunk](https://napunk.dennikn.sk/hu/3578693/atlagos-falusi-templomnak-hittek-de-amit-a-falak-alatt-talaltak-attol-a-regeszek-alla-is-leesett-ez-a-felfedezes-ujrairhatja-pat-es-az-egesz-regio-tortenetet/), only five church buildings in Slovakia reuse Roman architectural elements, and this one is the best preserved.
+What does hold: it is one of the oldest Romanesque churches still standing in southern Slovakia. That is our conclusion from the 12th-century date; we found no comparative study. According to [Napunk](https://napunk.dennikn.sk/hu/3578693/atlagos-falusi-templomnak-hittek-de-amit-a-falak-alatt-talaltak-attol-a-regeszek-alla-is-leesett-ez-a-felfedezes-ujrairhatja-pat-es-az-egesz-regio-tortenetet/), only five church buildings in Slovakia reuse Roman architectural elements, and this one is the best preserved.
 
 ## Evidence and reconstruction
 
@@ -47,7 +47,7 @@ The site contains no photographs, plans or drawings from these sources. All text
 
 ## Position
 
-The model uses metres: 1 unit is 1 m, Y points up, and the origin is the centre of the nave at 47.739068° N, 18.297154° E. The axis of the church points to about 72° true (±3°). `js/site.js` holds these values, so the model can later be placed on site in AR.
+The model uses metres: 1 unit is 1 m, Y points up, and the origin is the centre of the nave at 47.739068° N, 18.297154° E. The axis of the church (model +X) points to about 72° true (±3°), so the model's −Z axis points to 342°, not exactly north. `js/site.js` holds these values, so the model can later be placed on site in AR.
 
 ## Run locally
 

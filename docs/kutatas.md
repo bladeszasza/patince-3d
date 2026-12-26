@@ -104,7 +104,7 @@ Az ásatást a Midland Adventure s.r.o. végezte (Tomáš Molota), Pavel Paterk�
 - **Szlovákiában** a kopcsányi Szent Margit-templom és a nyitrasárfői Szent György-rotunda régebbi: Kopcsány egyik fagerendája radiokarbon szerint 774–884 közötti, a rotunda ugyanebből az időből való ([Comenius Egyetem][kop], hét laboratórium vizsgálata).
 - A pati templom a szakmai leírás szerint 12. századi. Ha az 1000 körüli keltezés beigazolódna, akkor is fiatalabb volna ezeknél.
 
-**Ami igaz marad:** Pat temploma Dél-Szlovákia egyik legrégebbi és legkisebb, ma is álló román kori temploma. A [Napunk][nap] szerint Szlovákiában csak öt olyan egyházi épület van, amelyhez római építészeti elemeket használtak, és ezek közül a pati maradt meg a legjobban.
+**Ami igaz marad:** Pat temploma Dél-Szlovákia egyik legrégebbi, ma is álló román kori temploma. Ez a **mi következtetésünk** a 12. század első felére tett keltezésből ([apsida.sk][aps]), *közepes* biztosságú; összehasonlító szakmai listát nem találtunk. A [Denník N 2024][dn4] címe „Szlovákia egyik legrégebbi szakrális emlékének" nevezi. A [Napunk][nap] szerint Szlovákiában csak öt olyan egyházi épület van, amelyhez római építészeti elemeket használtak, és ezek közül a pati maradt meg a legjobban.
 
 ---
 
@@ -142,7 +142,8 @@ Ezeket nem döntöttük el, az oldalon is így szerepelnek.
 | Gerincmagasság | 8,1 m | ± 0,5 m |
 | Kősor magassága | kb. 0,30 m | ± 0,05 m |
 | Tengely (az apszis iránya) | 72° (kelet-északkelet) | ± 3° |
-| Hely | az apsida.sk koordinátája | néhány méter |
+| Hely (a hajó közepe) | 47,739068° É, 18,297154° K: az OpenStreetMap épületkontúrjából (az apsida.sk pontja ettől kb. 3,5 m-re van) | néhány méter |
+| A modell −Z tengelye | 342° (nem pontosan észak) | ± 3° |
 
 Az AR-hez a templomot a helyszínen meg kell majd mérni.
 

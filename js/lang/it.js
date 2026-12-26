@@ -3,7 +3,7 @@ go_tour:'Inizia la visita',go_free:'Guarda liberamente',go_walk:'Cammina all’i
 view:'Modello 3D della chiesa',home:'Torna all’inizio',brand:'Patince',brand2:'Chiesa di San Vendelino',views:'Viste',m_free:'Esplora',m_tour:'Visita',m_walk:'Passeggiata',m_book:'Che cosa si sa?',lang:'Lingua',tools:'Strumenti',
 t_roof:'Solleva il tetto',t_cut:'Sezione',t_dig:'Sotto il pavimento',t_ghost:'Che cosa c’era prima?',t_build:'Costruiscila',t_ev:'Che cosa è provato?',t_pins:'Punti',t_snd:'Suono',hour:'Ora del giorno',
 ev0:'Ancora in piedi',ev1:'Scoperto tra il 2021 e il 2023',ev2:'Ricostruzione',g_ima:'Oratorio?',g_szentely:'Santuario?',g_torony:'Torre?',b_label:'Cantiere',b_play:'Ancora',
-close:'Chiudi',c_next:'Punto successivo',prev:'Indietro',next:'Avanti',play:'Riproduci',pause:'Pausa',say:'Leggi ad alta voce',exit:'Esci',walk_x:'Fine passeggiata',w_in:'Entra',w_out:'Vai alla porta',eras:'Epoche',
+close:'Chiudi',c_next:'Punto successivo',prev:'Indietro',next:'Avanti',play:'Riproduci',pause:'Pausa',say:'Ascolta',exit:'Esci',walk_x:'Fine passeggiata',w_in:'Entra',w_out:'Vai alla porta',eras:'Epoche',
 hint_k:'Muoversi: frecce o W A S D. Guardare: trascina il mouse. Correre: Maiusc.',hint_t:'Muoversi: il cerchio in basso a sinistra. Guardare: trascina il dito sull’immagine.',
 v0:'Visibile oggi',v1:'Emerso dagli scavi',v2:'Ricostruzione',v3:'Noto dalle fonti',v4:'Ipotesi',src:'Fonte:',sure:'Che cosa è certo',ours:'Che cosa abbiamo aggiunto',score:'%1 risposte giuste su %2',
 dig_t:'Sotto il pavimento',dig_b:'Tra il 2021 e il 2023 gli archeologi hanno guardato anche sotto la chiesa. Hanno trovato pietre romane, uno strato bruciato, ossa e cocci di seimila anni fa. I reperti sono reali, la loro posizione esatta qui è approssimativa.',

@@ -27,8 +27,9 @@ vec3 eIn(vec3 p,vec3 n){vec3 e=uInB;
 vec3 envc(vec3 R,vec3 p,float k){vec3 o=mix(uHemG*.35,uHor*1.1,smoothstep(-.15,.2,R.y));o=mix(o,uZen*1.2,smoothstep(.2,1.,R.y));o+=uSunC*pow(max(dot(R,uSunD),0.),90.)*3.;vec3 e=uInB*.9;
   if(k>.01){for(int i=0;i<${NW};i++){if(uWinP[i].w>0.)e+=uSky*1.4*pow(max(dot(R,normalize(uWinP[i].xyz-p)),0.),26.);if(uPatP[i].w>0.)e+=uPatC*uPatP[i].w*.8*pow(max(dot(R,normalize(uPatP[i].xyz-p)),0.),14.);}for(int i=0;i<${NC};i++)if(uCan[i].w>0.)e+=vec3(1.,.6,.28)*uCan[i].w*1.6*pow(max(dot(R,normalize(uCan[i].xyz-p)),0.),60.);e+=uHemS*.5*uLid*max(R.y,0.);}
   return mix(o,e,k);}`;
-const BUILD_V=`{float bt=uBuild.x>=1.12?1.:clamp((uBuild.x-aC.w)*uBuild.y,0.,1.);vBt=bt;if(bt<1.){float e_=1.-bt;e_=e_*e_;transformed=mix(transformed,aC.xyz,e_*.55);transformed.y+=e_*.9;}}`;
-const DISC=`if(vBt<.999&&(vBt<=0.||texture2D(uNoise,vWp.xz*.9+vWp.y*.63).g>vBt*1.9))discard;
+const BUILD_V=`{float bt=uBuild.x>=1.12?1.:clamp((uBuild.x-aC.w)*uBuild.y,0.,1.);vBt=bt;if(uBuild.x<1.12&&distance(aC.xyz,position)<1e-4)vBt=10.+uBuild.x-aC.w-.07;else if(bt<1.){float e_=1.-bt;e_=e_*e_;transformed=mix(aC.xyz,transformed,smoothstep(0.,.4,bt));transformed.y+=e_*.9;}}`;
+// nagy, összefüggő felület (nincs saját középpontja): nem repül, hanem a kősorokkal együtt, vízszintes éllel nő
+const DISC=`if(vBt>5.){if(vBt-10.<texture2D(uNoise,vWp.xz*.9+vWp.y*.63).g*.02)discard;}else if(vBt<=0.)discard;
   if(uGone>-8.){float gh=vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6;if(gh<uGone)discard;}
   if(uCome<90.){float gh=vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6;if(gh>uCome)discard;}`;
 const CUT='if(vWp.z>uCut&&vWp.y>(sdIn(vWp)>.03?.1:uFlo-.06)&&abs(vWp.x)<7.6&&vWp.z<9.)discard;';
