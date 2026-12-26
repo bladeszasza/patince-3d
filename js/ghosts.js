@@ -1,0 +1,18 @@
+// Feltételezett korábbi épületek: áttetsző tömegek. Alakjukról SEMMILYEN adat nincs, csak a nagyságrendet érzékeltetik.
+import * as THREE from 'three';
+import {U} from './materials.js';
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+export const GHOSTS=['ima','szentely','torony'];
+function mat(c){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uTime:U.uTime,tN:U.uNoise,uNight:U.uNight,c:{value:new THREE.Color(c)},k:{value:0}},vertexShader:`varying vec3 w,n;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}`,
+  fragmentShader:`varying vec3 w,n;uniform float uTime,k,uNight;uniform vec3 c;uniform sampler2D tN;void main(){vec3 v=normalize(cameraPosition-w);float f=1.-abs(dot(normalize(n),v));float h=(w.x+w.z)*.7+w.y;float a=.10+.34*f*f;float l=abs(fract(h*2.2-uTime*.05)-.5)*2.;a+=.20*smoothstep(.80,.95,l);float m=texture2D(tN,vec2(w.x+w.z,w.y)*.16+uTime*.006).r;a*=.62+.7*m;float g=smoothstep(0.,1.,k*1.5-m*.5);gl_FragColor=vec4(c*(1.1-.35*uNight),a*g*1.15);
+  #include <colorspace_fragment>
+  }`})}
+function solid(faces){const p=[],n=[];for(const f of faces){const a=V(...f[0]),b=V(...f[1]),c=V(...f[2]),N=b.clone().sub(a).cross(c.clone().sub(a)).normalize();for(let i=1;i<f.length-1;i++)for(const q of[f[0],f[i],f[i+1]]){p.push(...q);n.push(N.x,N.y,N.z)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return g}
+function edges(list,c){const g=new THREE.BufferGeometry();const o=[];for(const[a,b]of list){const A=V(...a),B=V(...b),n=Math.ceil(A.distanceTo(B)/.22);for(let i=0;i<n;i++){const p=A.clone().lerp(B,i/n),q=A.clone().lerp(B,(i+.62)/n);o.push(p.x,p.y,p.z,q.x,q.y,q.z)}}g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false}))}
+// nyeregtetős tömeg: x0..x1, fél szélesség w, eresz h, gerinc r
+function hall(x0,x1,w,y,h,r){const a=[x0,y,-w],b=[x1,y,-w],c=[x1,y,w],d=[x0,y,w],A=[x0,h,-w],B=[x1,h,-w],C=[x1,h,w],D=[x0,h,w],R=[x0,r,0],Q=[x1,r,0];return{f:[[d,c,C,D],[b,a,A,B],[c,b,B,Q,C],[a,d,D,R,A],[D,C,Q,R],[B,A,R,Q]],e:[[a,b],[b,c],[c,d],[d,a],[a,A],[b,B],[c,C],[d,D],[A,B],[C,D],[R,Q],[A,R],[D,R],[B,Q],[C,Q]]}}
+export function buildGhosts(){const G=new THREE.Group(),o={};const mk=(id,parts,col)=>{const g=new THREE.Group(),m=mat(col),L=[];for(const p of parts){const s=new THREE.Mesh(solid(p.f),m);s.renderOrder=8;s.frustumCulled=false;g.add(s);const e=edges(p.e,col);e.renderOrder=9;g.add(e);L.push(e.material)}g.visible=false;G.add(g);o[id]={g,k:0,to:0,set(k){this.k=k;m.uniforms.k.value=k;for(const l of L)l.opacity=k*.85;g.visible=k>.004}}};
+  mk('ima',[hall(-2.2,2.3,1.62,-.45,1.75,2.95)],'#8fb6ff');
+  mk('szentely',[hall(-1.9,1.5,1.75,-.45,2.35,3.35),(()=>{const f=[],e=[];for(const z of[-1.5,-.5,.5,1.5]){const h=hall(-2.95,-2.71,.12,-.45,2.35,2.35);for(const q of h.f)f.push(q.map(p=>[p[0],p[1],p[2]+z]));for(const q of h.e)e.push(q.map(p=>[p[0],p[1],p[2]+z]))}return{f,e}})(),hall(-3.1,-1.9,1.75,2.35,2.5,3.35)],'#ffb68a');
+  mk('torony',[(()=>{const h=hall(-6.75,-3.6,1.6,-.1,10.2,10.2),t=[-5.17,13.1,0],c=[[-6.95,10.2,1.8],[-3.4,10.2,1.8],[-3.4,10.2,-1.8],[-6.95,10.2,-1.8]];h.f=h.f.slice(0,4);for(let i=0;i<4;i++){h.f.push([c[i],c[(i+1)%4],t]);h.e.push([c[i],c[(i+1)%4]],[c[i],t])}return h})()],'#e7d28a');
+  return{group:G,o,show(id){for(const k in o)o[k].to=k===id?1:0},tick(dt){for(const k in o){const q=o[k];if(q.k!==q.to){const s=dt*1.3;q.set(q.to>q.k?Math.min(q.to,q.k+s):Math.max(q.to,q.k-s))}}}}}

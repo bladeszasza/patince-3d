@@ -8,7 +8,7 @@ export const U={uTime:{value:0},uNoise:{value:null},uRub:{value:null},uEv:{value
   uCut:{value:99},uDig:{value:0},uLid:{value:0},uCeil:{value:4.3},uFlo:{value:.1},uGal:{value:0},uStand:{value:1},uLow:{value:0},
   uWinP:{value:v4(NW)},uWinN:{value:v3(NW)},uSky:{value:new THREE.Color(0)},uPatP:{value:v4(NW)},uPatN:{value:v3(NW)},uPatC:{value:new THREE.Color(0)},uInB:{value:new THREE.Color(0)},
   uCan:{value:v4(NC)},uTor:{value:v4(3)}};
-export const newSet=()=>({uBuild:{value:new THREE.Vector2(1,8)},uGone:{value:-9}});
+export const newSet=()=>({uBuild:{value:new THREE.Vector2(1.2,8)},uGone:{value:-9},uCome:{value:99}});
 const EVC=['#2f6fa8','#d9982b','#cfc8bb'].map(c=>{const k=new THREE.Color(c);return`vec3(${k.r.toFixed(3)},${k.g.toFixed(3)},${k.b.toFixed(3)})`});
 // a templom belső terének távolságfüggvénye (hajó + apszis), a kulcs: 0 a belső falsík, 0,85 a külső
 export const SD=`float sdIn(vec3 p){vec2 d=abs(p.xz)-vec2(2.7,1.9);float n=length(max(d,0.))+min(max(d.x,d.y),0.);vec2 q=vec2(max(p.x-3.93,0.),p.z);return min(n,max(length(q)-1.4,2.6-p.x));}`;
@@ -27,12 +27,13 @@ vec3 eIn(vec3 p,vec3 n){vec3 e=uInB;
 vec3 envc(vec3 R,vec3 p,float k){vec3 o=mix(uHemG*.35,uHor*1.1,smoothstep(-.15,.2,R.y));o=mix(o,uZen*1.2,smoothstep(.2,1.,R.y));o+=uSunC*pow(max(dot(R,uSunD),0.),90.)*3.;vec3 e=uInB*.9;
   if(k>.01){for(int i=0;i<${NW};i++){if(uWinP[i].w>0.)e+=uSky*1.4*pow(max(dot(R,normalize(uWinP[i].xyz-p)),0.),26.);if(uPatP[i].w>0.)e+=uPatC*uPatP[i].w*.8*pow(max(dot(R,normalize(uPatP[i].xyz-p)),0.),14.);}for(int i=0;i<${NC};i++)if(uCan[i].w>0.)e+=vec3(1.,.6,.28)*uCan[i].w*1.6*pow(max(dot(R,normalize(uCan[i].xyz-p)),0.),60.);e+=uHemS*.5*uLid*max(R.y,0.);}
   return mix(o,e,k);}`;
-const BUILD_V=`{float bt=uBuild.x>=1.?1.:clamp((uBuild.x-aC.w)*uBuild.y,0.,1.);vBt=bt;if(bt<1.){float e_=1.-bt;e_=e_*e_;transformed=mix(transformed,aC.xyz,e_*.55);transformed.y+=e_*.9;}}`;
+const BUILD_V=`{float bt=uBuild.x>=1.12?1.:clamp((uBuild.x-aC.w)*uBuild.y,0.,1.);vBt=bt;if(bt<1.){float e_=1.-bt;e_=e_*e_;transformed=mix(transformed,aC.xyz,e_*.55);transformed.y+=e_*.9;}}`;
 const DISC=`if(vBt<.999&&(vBt<=0.||texture2D(uNoise,vWp.xz*.9+vWp.y*.63).g>vBt*1.9))discard;
-  if(uGone>-8.){float gh=vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6;if(gh<uGone)discard;}`;
+  if(uGone>-8.){float gh=vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6;if(gh<uGone)discard;}
+  if(uCome<90.){float gh=vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6;if(gh>uCome)discard;}`;
 const CUT='if(vWp.z>uCut&&vWp.y>(sdIn(vWp)>.03?.1:uFlo-.06)&&abs(vWp.x)<7.6&&vWp.z<9.)discard;';
 export function patch(m,{set=null,cut=false,cap=false,metal=0,vert='',vpars='',frag='',fpars='',post='',key='',leaf=false,sway=''}={}){
-  const S=set||patch.set||(patch.none||={uBuild:{value:new THREE.Vector2(1,8)},uGone:{value:-9}});m.userData.set=S;m.userData.opt={cut,vert,vpars,sway,key};
+  const S=set||patch.set||(patch.none||={uBuild:{value:new THREE.Vector2(1.2,8)},uGone:{value:-9},uCome:{value:99}});m.userData.set=S;m.userData.opt={cut,vert,vpars,sway,key};
   if(cap)m.side=THREE.DoubleSide;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,S,m.userData.u||{});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
@@ -45,10 +46,10 @@ export function patch(m,{set=null,cut=false,cap=false,metal=0,vert='',vpars='',f
       #endif
       vWp=(modelMatrix*wp_).xyz;vWn=mat3(modelMatrix)*wn_;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-      varying float vEv,vBt;varying vec3 vWp,vWn;uniform vec2 uBuild;uniform float uTime,uEv,uNight,uCut,uDig,uGone;uniform sampler2D uNoise,uRub;uniform vec3 uSunD,uSunC,uHor;uniform float uGlow,uFog;${LIGHT}${fpars}`)
+      varying float vEv,vBt;varying vec3 vWp,vWn;uniform vec2 uBuild;uniform float uTime,uEv,uNight,uCut,uDig,uGone,uCome;uniform sampler2D uNoise,uRub;uniform vec3 uSunD,uSunC,uHor;uniform float uGlow,uFog;${LIGHT}${fpars}`)
       .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
       ${DISC}${cut?CUT:''}
-      vec3 Nw=normalize(vWn);${cap?'bool isCap=!gl_FrontFacing;if(isCap&&uCut>90.&&uBuild.x>=1.)discard;':''}`)
+      vec3 Nw=normalize(vWn);${cap?'bool isCap=!gl_FrontFacing;if(isCap&&uCut>90.&&uBuild.x>=1.12)discard;':''}`)
       .replace('#include <color_fragment>',`#include <color_fragment>
       float sd_=sdIn(vWp);
       ${frag}
@@ -66,7 +67,7 @@ export function patch(m,{set=null,cut=false,cap=false,metal=0,vert='',vpars='',f
       ${post}
       #include <opaque_fragment>
       {vec3 fv=vWp-cameraPosition;float fd=length(fv);float fs=pow(max(dot(fv/fd,uSunD),0.),5.);float ff=1.-exp(-uFog*uFog*fd*fd);ff=max(ff,(1.-exp(-fd*.0006))*.6);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor*1.04+uSunC*fs*.2*uGlow,ff);
-      float eg=uGone>-8.?vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6-uGone:9.;gl_FragColor.rgb+=vec3(1.,.72,.36)*(1.-smoothstep(0.,.22,eg))*.9;}`)
+      float eg=uGone>-8.?vWp.y+(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6-uGone:uCome<90.?uCome-vWp.y-(texture2D(uNoise,vWp.xz*.21+vWp.y*.13).r-.5)*2.6:9.;gl_FragColor.rgb+=vec3(1.,.72,.36)*(1.-smoothstep(0.,.22,eg))*.9;}`)
       .replace('#include <fog_fragment>','');
         if(leaf)s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')};
   m.customProgramCacheKey=()=>'p'+key+cut+cap+metal+leaf+(sway?1:0);return m}
@@ -74,7 +75,7 @@ export function patch(m,{set=null,cut=false,cap=false,metal=0,vert='',vpars='',f
 export function depthMat(set,{cut=false,vert='',vpars='',map=null,alphaTest=0,key='',extra=''}={}){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide,map,alphaTest});
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,set);s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nattribute vec4 aC;uniform vec2 uBuild;uniform float uTime;varying float vBt;varying vec3 vWp;${vpars}`).replace('#include <begin_vertex>',`#include <begin_vertex>\n${BUILD_V}${vert}`)
     .replace('#include <project_vertex>',`#include <project_vertex>\nvec4 wp_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwp_=instanceMatrix*wp_;\n#endif\nvWp=(modelMatrix*wp_).xyz;`);
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying float vBt;varying vec3 vWp;uniform sampler2D uNoise;uniform float uGone,uCut,uFlo,uDig;${SD}`).replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>\n${DISC}${cut?CUT:''}${extra}`)};
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying float vBt;varying vec3 vWp;uniform sampler2D uNoise;uniform float uGone,uCome,uCut,uFlo,uDig;${SD}`).replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>\n${DISC}${cut?CUT:''}${extra}`)};
   m.customProgramCacheKey=()=>'d'+key+cut+(map?1:0);return m}
 export function makeSet(T,set){
   const L=(o,p={})=>patch(new THREE.MeshLambertMaterial({vertexColors:true,...o}),{set,...p}),ns=v=>new THREE.Vector2(v,v),C={cut:true};
@@ -89,6 +90,7 @@ export function makeSet(T,set){
     sheet:L({side:THREE.DoubleSide},{...C,metal:.18,key:'sh',frag:SQ}),
     pic:L({map:T.wendel},{...C,key:'pc'}),med:L({map:T.medal,transparent:true,alphaTest:.05,depthWrite:false},{...C,key:'md'}),lace:L({map:T.lace,alphaTest:.4,side:THREE.DoubleSide},{...C,key:'lc'}),
     stone:L({...T.stone,normalScale:ns(.9)},{...C,cap:true,key:'st',frag:wear}),
+    stone2:L({...T.stone,normalScale:ns(.9)},{key:'s2',frag:wear}),
     roman:L({...T.roman,normalScale:ns(1.1)},{cap:false,key:'ro',frag:wear}),
     rubble:L({...T.rubble,normalScale:ns(1.1)},{...C,cap:true,key:'ru',frag:wear}),
     core:L({...T.rubble,normalScale:ns(1.1)},{key:'co'}),

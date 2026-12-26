@@ -25,6 +25,10 @@ function inset(P,w){const n=P.p.length,o=[],N=[];for(let i=0;i<n;i++){const a=P.
 export function shape(w,y0,ys,kind='round',n=10){const h=w/2,o=[[-h,y0],[h,y0]];if(kind==='flat')return[...o,[h,ys],[-h,ys]];
   if(kind==='seg'){const r=w*.17,R=(h*h+r*r)/(2*r),a=Math.asin(h/R);for(let i=0;i<=n;i++){const t=a-2*a*i/n;o.push([Math.sin(t)*R,ys+Math.cos(t)*R-(R-r)])}return o}
   for(let i=0;i<=n;i++){const t=Math.PI*i/n;o.push([Math.cos(t)*h,ys+Math.sin(t)*h])}return o}
+// kváderekből rakott béllet: minden sor külön kő, köztük keskeny fuga
+function jamb(B,m,F,A,I,dA,dI,tint,skip,h,seed){const r=rng(seed),L=A.length;for(let i=0;i<L;i++){if(skip.includes(i))continue;const j=(i+1)%L,l=Math.hypot(A[j][0]-A[i][0],A[j][1]-A[i][1]),n=Math.max(1,Math.round(l/h)),g=(s,t)=>{const a=A[i][0]+(A[j][0]-A[i][0])*s,b=A[i][1]+(A[j][1]-A[i][1])*s,c=I[i][0]+(I[j][0]-I[i][0])*s,d=I[i][1]+(I[j][1]-I[i][1])*s;return F(a+(c-a)*t,b+(d-b)*t,dA+(dI-dA)*t)};
+  for(let k=0;k<n;k++){const e=n>1?.014/l:0,s0=k/n+e/2,s1=(k+1)/n-e/2,c=n>1?.3+r()*.4:r()<.5?.42:.6,parts=[[0,c-.008],[c+.008,1]];if(n>1&&k<n-1){const J=tint.map(v=>v*.42);B.quad(m,g(s1,0),g(s1+e,0),g(s1+e,1),g(s1,1),[[0,0],[.02,0],[.02,.8],[0,.8]],null,[J,J,J,J])}
+    for(const[a,b]of parts){const q=.84+r()*.3,w=(r()-.5)*.08,T=[tint[0]*q*(1+w),tint[1]*q,tint[2]*q*(1-w)],u=r()*3,v=r()*3;B.quad(m,g(s0,a),g(s1,a),g(s1,b),g(s0,b),[[u+a*.85,v],[u+a*.85,v+l*(s1-s0)],[u+b*.85,v+l*(s1-s0)],[u+b*.85,v]],null,[T,T,T,T])}{const J=tint.map(v=>v*.42);B.quad(m,g(s0,c-.008),g(s1,c-.008),g(s1,c+.008),g(s0,c+.008),[[0,0],[0,.3],[.02,.3],[.02,0]],null,[J,J,J,J])}}}}
 // egy darab kő (vagy vakolatlap) kirakása
 export function piece(B,m,path,P,{d=.014,bev=.016,tint=[1,1,1],joint=.62,flat=true,uv=[0,0],base=0,tilt=0,ord=null}={}){if(P.p.length<3||area(P.p)<2e-5)return;const K=B.bk(m);let I=bev?inset(P,bev):P.p;if(bev&&area(I)<area(P.p)*.12){I=P.p;bev=0;d=Math.min(d,.006)}
   let cs=0,cy=0;for(const q of P.p){cs+=q[0];cy+=q[1]}cs/=P.p.length;cy/=P.p.length;const c=path.at(cs),T=[c[3],-c[2]];
@@ -48,5 +52,5 @@ export function voussoirs(B,m,path,sc,w,ys,t,n,o={}){const R=w/2,r=rng(o.seed||4
 export const ring=(sc,w,ys,t,n=12)=>{const o=[],R=w/2+t;for(let i=0;i<=n;i++){const a=Math.PI*i/n;o.push([sc+Math.cos(a)*R,ys+Math.sin(a)*R])}return o};
 // egyenes rétegkövek (kávakövek) a nyílás két oldalán
 // kávák: a külső és a belső nyílás körvonalát összekötő felület. F(du,y,mélység)->[x,y,z]
-export function reveal(B,m,F,A,I,dA,dI,{tint=[1,1,1],tint2=null,skip=[],n=3}={}){const L=A.length;let acc=0;for(let i=0;i<L;i++){if(skip.includes(i))continue;const j=(i+1)%L,g=(k,t)=>F(A[k][0]+(I[k][0]-A[k][0])*t,A[k][1]+(I[k][1]-A[k][1])*t,dA+(dI-dA)*t),l=Math.hypot(A[j][0]-A[i][0],A[j][1]-A[i][1]);
+export function reveal(B,m,F,A,I,dA,dI,{tint=[1,1,1],tint2=null,skip=[],n=3,cut=0,seed=5}={}){if(cut)return jamb(B,m,F,A,I,dA,dI,tint,skip,cut,seed);const L=A.length;let acc=0;for(let i=0;i<L;i++){if(skip.includes(i))continue;const j=(i+1)%L,g=(k,t)=>F(A[k][0]+(I[k][0]-A[k][0])*t,A[k][1]+(I[k][1]-A[k][1])*t,dA+(dI-dA)*t),l=Math.hypot(A[j][0]-A[i][0],A[j][1]-A[i][1]);
     const y=acc;for(let k=0;k<n;k++){const a=g(i,k/n),b=g(j,k/n),c=g(j,(k+1)/n),d=g(i,(k+1)/n),k0=k/n*.85,k1=(k+1)/n*.85;B.quad(m,a,b,c,d,[[k0,y],[k0,y+l],[k1,y+l],[k1,y]],null,tint2?[k0,k0,k1,k1].map(q=>tint.map((v,e)=>v+(tint2[e]-v)*q/.85)):null)}acc+=l}}

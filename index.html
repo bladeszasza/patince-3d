@@ -1,2 +1,108 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>dev</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#222}canvas{width:100%;height:100%;display:block}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head><body><canvas id="view"></canvas><script type="module" src="js/dev.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" class="w">
+<head>
+<meta charset="utf-8">
+<title>Patince · St Wendelin 3D</title>
+<meta name="description" content="Interactive 3D model of the Romanesque church of St Wendelin in Patince (Pat), Slovakia: five periods, a guided tour, a walk inside, the excavation under the floor, and what is known, claimed and reconstructed. In Hungarian, Slovak, English, German, Spanish, Dutch and Italian.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5eedd">
+<meta property="og:title" content="Patince 3D: a small church on Roman stones">
+<meta property="og:description" content="Walk through nine centuries of the church of St Wendelin in Patince.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 30V15a10 10 0 0 1 20 0v15z' fill='%231f3f78'/%3E%3Cpath d='M12 30V17a4 4 0 0 1 8 0v13z' fill='%23f3c766'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.2.6/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.6/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.6/700.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body class="intro">
+<canvas id="view" data-l="view" tabindex="-1"></canvas>
+<div id="shade"></div>
+<div id="pins"></div>
+
+<section id="intro">
+  <div>
+    <p id="i-place" data-t="place"></p>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div id="load"><i><b id="bar"></b></i><span id="loadtext" data-t="loading"></span></div>
+    <div id="start" hidden>
+      <button id="go-tour" class="main" data-t="go_tour"></button>
+      <button id="go-free" data-t="go_free"></button>
+      <button id="go-walk" data-t="go_walk"></button>
+    </div>
+    <p class="note" data-t="note"></p>
+  </div>
+</section>
+
+<header>
+  <button id="home" data-l="home"><b data-t="brand"></b><span data-t="brand2"></span></button>
+  <nav data-l="views">
+    <button id="m-free" aria-pressed="true" data-t="m_free"></button>
+    <button id="m-tour" aria-pressed="false" data-t="m_tour"></button>
+    <button id="m-walk" aria-pressed="false" data-t="m_walk"></button>
+    <button id="m-book" aria-haspopup="dialog" data-t="m_book"></button>
+  </nav>
+  <select id="lang" data-l="lang"></select>
+</header>
+
+<aside id="tools" data-l="tools">
+  <button id="t-open" aria-expanded="false" aria-controls="layers" data-t="tools"></button>
+  <div id="layers">
+    <button id="t-roof" aria-pressed="false" data-t="t_roof"></button>
+    <button id="t-cut" aria-pressed="false" data-t="t_cut"></button>
+    <button id="t-dig" aria-pressed="false" data-t="t_dig"></button>
+    <button id="t-ghost" aria-pressed="false" data-t="t_ghost"></button>
+    <button id="t-build" aria-pressed="false" data-t="t_build"></button>
+    <button id="t-ev" aria-pressed="false" data-t="t_ev"></button>
+    <button id="t-pins" aria-pressed="true" data-t="t_pins"></button>
+    <button id="t-snd" aria-pressed="false" data-t="t_snd"></button>
+    <label for="hour"><span data-t="hour"></span><output id="hourtext"></output></label>
+    <input id="hour" type="range" min="4.5" max="22.5" step="0.05" value="9.5">
+  </div>
+</aside>
+
+<div id="evkey" hidden>
+  <p><i style="background:#3f7fb8"></i><span data-t="ev0"></span></p>
+  <p><i style="background:#dda234"></i><span data-t="ev1"></span></p>
+  <p><i style="background:#d2ccc0"></i><span data-t="ev2"></span></p>
+</div>
+
+<div id="ghosts" hidden>
+  <button data-g="ima" data-t="g_ima"></button><button data-g="szentely" data-t="g_szentely"></button><button data-g="torony" data-t="g_torony"></button>
+</div>
+<div id="build" hidden><label for="brick" data-t="b_label"></label><input id="brick" type="range" min="0" max="1" step="0.002" value="1"><button id="b-play" data-t="b_play"></button></div>
+
+<article id="card" hidden aria-live="polite">
+  <button class="x" id="card-x" data-l="close">×</button>
+  <p id="c-sub"></p><h2 id="c-title"></h2><p id="c-body"></p><dl id="c-facts"></dl><p id="c-src"></p>
+  <div class="row"><button id="c-act" hidden></button><button id="c-next" hidden data-t="c_next"></button></div>
+</article>
+
+<section id="tour" hidden aria-live="polite">
+  <div id="tour-bar"></div>
+  <h2 id="tour-t"></h2><p id="tour-b"></p>
+  <div class="row"><button id="tour-prev" data-t="prev"></button><button id="tour-play"></button><button id="tour-next" class="main" data-t="next"></button><button id="tour-say" hidden aria-pressed="false" data-t="say"></button><button id="tour-end" data-t="exit"></button></div>
+</section>
+
+<section id="walk" hidden>
+  <p id="hint"></p>
+  <div class="row"><button id="w-in"></button><button id="walk-x" data-t="walk_x"></button></div>
+  <div id="stick"><b></b></div>
+</section>
+
+<footer id="eras" data-l="eras"></footer>
+<p id="toast" role="status" hidden></p>
+
+<dialog id="book">
+  <button class="x" id="book-x" data-l="close">×</button>
+  <h2 data-t="m_book"></h2>
+  <div id="tabs" role="tablist"></div>
+  <div id="page"></div>
+</dialog>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
