@@ -3,6 +3,7 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:#cfd8dc;color:var(--ink);font:17.5px/1.45 var(--b);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,#eras b,.big,.tl dt{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 h1,h2,h3{font-family:var(--t);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
 p{margin:0}a{color:var(--lapis)}
 button{font:500 17px/1.1 var(--b);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:5px;min-height:44px;padding:0 16px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
@@ -65,7 +66,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 /* nyitókép */
 #intro{position:fixed;inset:0;display:flex;align-items:center;padding:0 max(6vw,24px);background:linear-gradient(90deg,rgba(247,240,225,.97),rgba(247,240,225,.93) 30%,rgba(247,240,225,.55) 47%,rgba(247,240,225,0) 63%);transition:opacity .8s,visibility .8s}
 #intro>div{max-width:520px;transition:opacity .4s}#i-place{color:var(--red);font-weight:700;font-size:19px}
-#intro h1{font-size:clamp(46px,6.1vw,84px);line-height:.96;margin:10px 0 18px;color:var(--lapis);letter-spacing:-.01em}.lead{font-size:20.5px;line-height:1.42;max-width:30em}
+#intro h1{font-size:clamp(44px,5.2vw,76px);line-height:.98;margin:10px 0 18px;color:var(--lapis);letter-spacing:-.01em}.lead{font-size:20.5px;line-height:1.42;max-width:30em}
 #start{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 20px}#start button{min-height:52px;font-size:18.5px;padding:0 20px;background-color:rgba(255,252,244,.8)}#start .main{background:var(--red)}#start .main:hover{background:#c94a2b}.note{color:var(--dim);font-size:16.5px;max-width:31em}
 #load{margin:26px 0 22px;max-width:380px}#load i{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px}#load b{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 body:not(.intro) #intro{opacity:0;visibility:hidden;pointer-events:none}.intro #home,.intro nav,.intro #tools,.intro #eras,.intro #pins,.intro #evkey{opacity:0;visibility:hidden}

@@ -52,10 +52,10 @@ export function buildBelow(set){const g=new THREE.Group(),B=new Builder(),r=rng(
   pole([XB+.13,YD+.04,1.78],[XB+.10,YD+1.64,1.80],8);pole([-2.5,YF+.02,1.7],[-1.5,YF+.02,1.7],5);
   // ================= kutatóárok a déli fal és az apszis alapjánál
   const TH=5.4*Math.PI/180,iso=(u,w)=>{const k=.62;if(u<k){const x=lerp(-3.9,2.7,u/k);return[x,1.9+w]}const th=lerp(Math.PI/2,TH,(u-k)/(1-k)),c=Math.cos(th),s=Math.sin(th);let a=0,b=9;for(let i=0;i<26;i++){const m=(a+b)/2;sdIn(2.7+c*m,s*m)<w?a=m:b=m}return[2.7+c*a,s*a]};
-  const NU=96,path=(u,t)=>{const w=lerp(1.78,2.5,t),[x,z]=iso(u,w),y=lerp(YD,height(x,z)-.02,t);const n=(noise2(u*40,t*6)-.5)*.10*Math.sin(t*Math.PI);return[x,y,z+n]};
+  const NU=96,path=(u,t)=>{const w=lerp(1.78,3.2,t),[x,z]=iso(u,w),y=lerp(YD,height(x,z)-.02,t);const n=(noise2(u*40,t*6)-.5)*.10*Math.sin(t*Math.PI);return[x,y,z+n]};
   B.surf('earth',path,NU,46,{uv:[13,2],flip:true,col:(u,t)=>{const y=lerp(YD,0,t);return y>-.13?[.42,.38,.28].map(v=>v*(.8+.4*noise2(u*60,t*9))):strata(y,u*14,4)}});
   B.surf('earth',(u,t)=>{const[x,z]=iso(u,lerp(.9,1.8,t));return[x,YD+(noise2(x*2.6,z*2.6)-.5)*.07+Math.max(0,t-.8)*.1,z]},NU,8,{uv:[13,.9],flip:true,col:(u,t)=>[1.36,1.12,.74].map(v=>v*(.8+.4*noise2(u*50,t*5)))});
-  for(const[u,f]of[[0,true],[1,false]])B.surf('earth',(a,t)=>{const w=lerp(.86,lerp(1.78,2.5,t),a),[x,z]=iso(u,w);return[x,lerp(YD,height(x,z)-.02,t),z]},16,46,{uv:[1.4,2],flip:f,col:(a,t)=>{const y=lerp(YD,0,t);return y>-.13?[.42,.38,.28]:strata(y,a*3,6+u)}});
+  for(const[u,f]of[[0,true],[1,false]])B.surf('earth',(a,t)=>{const w=lerp(.86,lerp(1.78,3.2,t),a),[x,z]=iso(u,w);return[x,lerp(YD,height(x,z)-.02,t),z]},16,46,{uv:[1.4,2],flip:f,col:(a,t)=>{const y=lerp(YD,0,t);return y>-.13?[.42,.38,.28]:strata(y,a*3,6+u)}});
   pole([-3.0,YD+.03,3.25],[-3.0,YD+2.03,3.22],10);pole([1.2,YD+.05,3.55],[2.2,YD+.05,3.55],5);
   // --- sztélék és sírkövek az alapban (jelzések, nem másolatok)
   const stele=(kind,x,y,w,h,side,k)=>{const H=relief(kind),Z=ZO+.15+.10;const pt=(u,v)=>{const a=(u-.5)*w,b=(v-.5)*h;return side?[x+b,y-a*1]:[x+a,y+b]};B.with({tint:[1.06,1.02,.94]},()=>{const ww=side?h:w,hh=side?w:h;B.box('roman',x-ww/2,y-hh/2,Z-.16,x+ww/2,y+hh/2,Z-.004,{bev:.012});B.surf('roman',(u,v)=>{const p=pt(u,v),e=smooth(0,.03,Math.min(u,1-u))*smooth(0,.02,Math.min(v,1-v));return[p[0],p[1],Z-.006+e*(.006+H(u,v)*.075)]},64,92,{uv:[w,h],col:(u,v)=>{const q=.8+.42*H(u,v);return[1.04*q,1.0*q,.92*q]}})})};
