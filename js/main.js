@@ -51,7 +51,7 @@ function flyTo(c,t,ms=1700){return new Promise(res=>{if(fly)fly.res();const[p,q]
     const a0=Math.atan2(p0.z,p0.x),a1=Math.atan2(p.z,p.x),out=!inside(p0)&&!inside(p)&&Math.hypot(p0.x,p0.z)>5&&Math.hypot(p.x,p.z)>5;let da=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));fly={p0,q0,p,q,a0,da,r0:Math.hypot(p0.x,p0.z),r1:Math.hypot(p.x,p.z),out,t:0,d:ms/1000*(1+Math.abs(da)*.22),res}})}
 function stepFly(dt){const f=fly;if(f.blink!=null){f.blink+=dt;if(!f.done&&f.blink>.28){f.done=true;cam.position.copy(f.p);ctl.target.copy(f.q);cam.lookAt(f.q);dirty=3}if(f.blink>.42){shade.classList.remove('on');fly=null;f.res()}return}
   f.t+=dt/f.d;const k=ease(Math.min(1,f.t));if(f.out){const a=f.a0+f.da*k,r=lerp(f.r0,f.r1,k);cam.position.set(Math.cos(a)*r,lerp(f.p0.y,f.p.y,k),Math.sin(a)*r);const g=height(cam.position.x,cam.position.z,A.low)+.6;if(cam.position.y<g)cam.position.y=g}else cam.position.lerpVectors(f.p0,f.p,k);ctl.target.lerpVectors(f.q0,f.q,Math.min(1,k*1.15));cam.lookAt(ctl.target);if(f.t>=1){fly=null;f.res()}}
-const HOME={cam:[-8.6,3.6,14.6],to:[-.1,2.75,0]},INTRO=[1.9,2.3,16.4];let introT=0;{const[p,q]=fit(INTRO,HOME.to);cam.position.copy(p);ctl.target.copy(q);cam.lookAt(q)}
+const HOME={cam:[-8.6,3.6,14.6],to:[-.1,2.75,0]},INTRO=aspect()<.8?[1.2,2.6,20.5]:[1.9,2.3,16.4];let introT=0;{const[p,q]=fit(INTRO,HOME.to);cam.position.copy(p);ctl.target.copy(q);cam.lookAt(q)}
 // ---------- idő
 const hh=h=>`${Math.floor(h)}:${String(Math.floor(h%1*60)).padStart(2,'0')}`;let hTo=null;
 function setHour(h,smoothly){if(smoothly&&!calm)hTo=h;else{hTo=null;S.h=h;applyHour()}}
@@ -85,7 +85,7 @@ function openSpot(s,go=true){const[t,b,act]=SPOT[s.id];S.card=s.id;badge(s.v);$(
 $('card-x').onclick=closeCard;
 // ---------- korszaksáv
 function paintEras(){const f=$('eras');if(!f.children.length)for(const id of ERAS){const b=el('button');b.dataset.e=id;b.append(el('b'),el('span'));b.onclick=async()=>{if(S.mode==='tour')return;const same=S.era===id&&!S.view;if(S.view)await setView(null,{fly:false});S.roof&&id==='rom'&&(S.roof=false);await setEra(id);pinsFor();paintTools();if(S.mode==='free'){if(!inside(cam.position)&&!same&&!S.cut)flyTo(HOME.cam,HOME.to);if(small()&&!same)toast(`${ERA[id].y} · ${ERA[id].n}`);else openEra()}};f.append(b)}
-  for(const b of f.children){const e=ERA[b.dataset.e];b.firstChild.textContent=e.y;b.lastChild.textContent=e.n;b.setAttribute('aria-pressed',b.dataset.e===S.era)}}
+  for(const b of f.children){const e=ERA[b.dataset.e];b.firstChild.textContent=e.y;b.firstChild.className=/\d/.test(e.y)?'':'w';b.lastChild.textContent=e.n;b.setAttribute('aria-pressed',b.dataset.e===S.era)}}
 let tT=0;function toast(t){const p=$('toast');p.textContent=t;p.hidden=false;clearTimeout(tT);tT=setTimeout(()=>p.hidden=true,2600)}
 // ---------- vezetés
 let ti=0,play=false,tEnd=0,say=false;const synth=window.speechSynthesis;
@@ -96,8 +96,8 @@ function playing(v){play=v;$('tour-play').textContent=UI[v?'pause':'play'];if(v)
 $('tour-next').onclick=()=>ti===TOUR.length-1?setMode('free'):stop(ti+1);$('tour-prev').onclick=()=>stop(Math.max(0,ti-1));$('tour-play').onclick=()=>playing(!play);$('tour-end').onclick=()=>setMode('free');$('tour-say').onclick=()=>{say=!say;press('tour-say',say);if(say)speak();else{synth?.cancel();tEnd=performance.now()+5000}};
 for(let i=0;i<TOUR.length;i++){const b=el('button');b.onclick=()=>stop(i);$('tour-bar').append(b)}synth?.addEventListener?.('voiceschanged',()=>{$('tour-say').hidden=!voice()});
 // ---------- séta
-function walkWorld(){walker.world(S.era,cur.col,[...cur.folk.spots])}
-const DOOR={r50:[-.45,6.6,0],rom:[-.45,6.6,0],bar:[-1.6,8.2,-.15],saj:[-8.2,-.2,-Math.PI/2],ma:[-8.2,-.2,-Math.PI/2]};
+function walkWorld(){walker.world(S.era,cur.col,[...cur.folk.spots,...cur.folk.w.map(w=>w.q)])}
+const DOOR={r50:[-2.9,7.6,-.43],rom:[-2.4,7.4,-.36],bar:[-1.6,8.2,-.15],saj:[-8.2,-.2,-Math.PI/2],ma:[-8.2,-.2,-Math.PI/2]};
 function toDoor(){const[x,z,y]=DOOR[S.era];walker.enter(x,z,y)}
 const blink=f=>{shade.classList.add('on');setTimeout(()=>{f();dirty=3;setTimeout(()=>shade.classList.remove('on'),90)},calm?0:280)};
 const wIn=$('w-in');wIn.onclick=()=>blink(()=>{if(inside(walker.p.clone().setY(1))){toDoor()}else walker.enter(S.era==='ma'?-1.9:S.era==='r50'||S.era==='rom'?-.45:-2.0,S.era==='r50'||S.era==='rom'?.9:0,-Math.PI/2)});
@@ -114,7 +114,7 @@ $('m-book').onclick=()=>openBook();
 const free=()=>S.mode==='free'||S.mode==='walk';
 $('t-open').onclick=()=>{const o=$('tools').classList.toggle('open');$('t-open').setAttribute('aria-expanded',o);if(o)closeCard()};const shut=()=>{if(small()){$('tools').classList.remove('open');$('t-open').setAttribute('aria-expanded','false')}};
 const needFree=async()=>{if(S.mode==='walk')await setMode('free')};
-$('t-roof').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.roof=!S.roof;if(S.roof){if(S.era==='rom')await setEra('r50');S.cut=false;closeCard();flyTo([.2,11.6,7.6],[.45,.9,-.15])}else flyTo(HOME.cam,HOME.to);pinsFor();paintTools()};
+$('t-roof').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.roof=!S.roof;if(S.roof){if(S.era==='rom')await setEra('r50');S.cut=false;closeCard();flyTo([.35,14.2,5.4],[.75,.9,.05])}else flyTo(HOME.cam,HOME.to);pinsFor();paintTools()};
 $('t-cut').onclick=async()=>{await needFree();shut();if(S.view)await setView(null);S.cut=!S.cut;S.roof=false;closeCard();flyTo(...(S.cut?[[.9,2.9,11.4],[.9,2.3,0]]:[HOME.cam,HOME.to]));pinsFor();paintTools()};
 const toggle=v=>async()=>{await needFree();shut();if(S.view===v||v==='ima'&&GHOSTS.includes(S.view)){await setView(null);flyTo(HOME.cam,HOME.to)}else await setView(v)};
 $('t-dig').onclick=toggle('dig');$('t-ghost').onclick=toggle('ima');$('t-build').onclick=toggle('build');for(const b of $('ghosts').children)b.onclick=()=>setView(b.dataset.g);
@@ -134,7 +134,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000),raw=now-last;last=now
   const k=ease(A.roof);for(const id in eras){const e=eras[id];if(!e.g.visible)continue;e.roof.position.set(0,k*2.6,-k*8.6);e.roof.rotation.x=-k*.16;e.roof.traverse(o=>{if(o.isMesh)o.castShadow=A.roof<.03});const hide=A.dig>.45||S.view==='ima'||S.view==='szentely'||A.build<1.12&&S.view==='build';e.inn.visible=!(A.dig>.45||S.view==='ima'||S.view==='szentely');e.folk.g.visible=!hide;if(e.props.userData.scaf)e.props.userData.scaf.visible=!(A.dig>.02||S.view==='ima'||S.view==='szentely')}
   U.uLid.value=Math.max(k,A.cut<3.65&&S.view!=='ima'?clamp((3.3-A.cut)/3.3)*.45:0);if(below)below.visible=A.dig>.002;
   if(bRun!=null){bRun+=dt/17;A.build=Math.min(1,bRun)*1.2;$('brick').value=Math.min(1,bRun);if(bRun>=1){bRun=null;A.build=1.2}}else if(S.view==='build'&&A.build>=1.155)A.build=1.2;if(eras.r50)eras.r50.u.uBuild.value.x=S.view==='build'?A.build:1.2;
-  cur.folk.tick(dt);if(S.mode==='walk'){if(walker.on)walker.update(dt);const t=UI[sdIn(walker.p.x,walker.p.z)<0?'w_out':'w_in'];if(wIn.textContent!==t)wIn.textContent=t}else if(!fly){if(S.mode==='intro'){introT+=calm?0:dt;const p=cam.position,r=Math.hypot(p.x,p.z),a=Math.atan2(INTRO[2],INTRO[0])+Math.sin(introT*.055)*.5;p.x=Math.cos(a)*r;p.z=Math.sin(a)*r;cam.lookAt(ctl.target)}else if(S.mode==='tour'){const q=ctl.target,p=cam.position,ins=inside(p),a=calm?0:dt*(ins?.010*Math.cos(now*.00022):.014),c=Math.cos(a),s=Math.sin(a),x=p.x-q.x,z=p.z-q.z;if(ins){p.y+=Math.sin(now*.0004)*dt*.02}else p.set(q.x+x*c-z*s,p.y,q.z+x*s+z*c);cam.lookAt(q)}
+  cur.folk.tick(dt,walker.on?walker.p:null);if(S.mode==='walk'){if(walker.on)walker.update(dt);const t=UI[sdIn(walker.p.x,walker.p.z)<0?'w_out':'w_in'];if(wIn.textContent!==t)wIn.textContent=t}else if(!fly){if(S.mode==='intro'){introT+=calm?0:dt;const p=cam.position,r=Math.hypot(p.x,p.z),a=Math.atan2(INTRO[2],INTRO[0])+Math.sin(introT*.055)*.5;p.x=Math.cos(a)*r;p.z=Math.sin(a)*r;cam.lookAt(ctl.target)}else if(S.mode==='tour'){const q=ctl.target,p=cam.position,ins=inside(p),a=calm?0:dt*(ins?.010*Math.cos(now*.00022):.014),c=Math.cos(a),s=Math.sin(a),x=p.x-q.x,z=p.z-q.z;if(ins){p.y+=Math.sin(now*.0004)*dt*.02}else p.set(q.x+x*c-z*s,p.y,q.z+x*s+z*c);cam.lookAt(q)}
     else{ctl.minDistance=.6;ctl.update();const p=cam.position,g=height(p.x,p.z,A.low)+.35;if(!inside(p)&&sdIn(p.x,p.z)>1&&p.y<g&&S.view!=='dig')p.y=g}}
   if(S.mode==='tour'&&play&&!document.hidden&&now>tEnd){if(ti<TOUR.length-1)stop(ti+1);else playing(false)}
   // fényerő, látószög, képközép eltolása a panelek miatt

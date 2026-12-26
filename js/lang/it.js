@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'La chiesa nuova',d:'Fu costruita con blocchi squadrati, tre finestre strette, una porta a sud e una tribuna di pietra. È una delle più piccole chiese romaniche della Slovacchia.',k:'I muri, le finestre strette, la porta, il piede del pilastro della tribuna e la nicchia.',r:'Il tetto, l’altare, la pittura, il castello campanario, le case e le persone.'},
 rom:{y:'1600',n:'Senza tetto',d:'Il villaggio si spopolò nel XVI secolo. Per molto tempo la chiesa fu un rudere senza tetto.',k:'Che andò in rovina, e i segni del fuoco sui muri.',r:'Quanto erano crollati i muri, le piante e i pastori.'},
 bar:{y:'1776',n:'Chiesa barocca',d:'Il conte Ferenc Gyulai la fece riparare negli anni 1720, e nel 1776 fu trasformata in stile barocco. Ebbe grandi finestre e una porta a ovest.',k:'Le finestre, la porta ovest, la tribuna di legno, il portico e l’iscrizione del 1776.',r:'La forma del portico, il colore dell’intonaco, i mobili e le persone.'},
-saj:{y:'2015',n:'Chiesa gialla',d:'Così la conoscevano gli abitanti: intonaco giallo, tegole arancioni, una torretta sul tetto. Nessuno immaginava che cosa ci fosse sotto.',k:'L’esterno della chiesa, secondo le fotografie.',r:'Piccoli dettagli e la forma delle case intorno.'},
+saj:{y:'2015',n:'Chiesa gialla',d:'Così la conoscevano gli abitanti: intonaco giallo, tegole arancioni, una torretta sul tetto. Pochi immaginavano che cosa ci fosse sotto.',k:'L’esterno della chiesa, secondo le fotografie.',r:'Piccoli dettagli e la forma delle case intorno.'},
 ma:{y:'Oggi',n:'Pietra nuda',d:'L’intonaco è stato tolto e i muri antichi si vedono di nuovo. Nel 2024 i lavori si sono fermati per mancanza di soldi. Nell’estate 2026 si riparavano le pietre del muro sud.',k:'I muri di blocchi, il tetto nuovo, la porta e la finestra murate.',r:'Il disegno esatto delle pietre: simile, ma non misurato pietra per pietra.'}};
 export const SPOT={
 kvader:['Muri di blocchi squadrati','Grandi blocchi ben tagliati di tufo vulcanico. A Bíňa fu usato lo stesso tipo di pietra. Per una chiesa di villaggio era un lavoro costoso.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Un rudere sul Danubio','Nel XVI secolo il villaggio si spopolò. La chiesa restò quasi duecento anni senza tetto. I muri ressero.'],
 ['La festa di san Vendelino','Nel 1776 fu trasformata ed ebbe grandi finestre. Vendelino è il santo dei pastori, perciò forse si portavano anche gli animali per la benedizione. La scena è una nostra ricostruzione.'],
 ['L’interno barocco','Pareti bianche, finestre luminose e san Vendelino sull’altare. Sulla volta si legge ancora l’anno 1776.'],
-['La chiesa gialla','Così era nel 2015. Sotto l’intonaco c’era il muro medievale, sotto il pavimento le pietre romane. Nessuno lo sapeva.'],
+['La chiesa gialla','Così era nel 2015. Sotto l’intonaco c’era il muro medievale, sotto il pavimento le pietre romane. Pochi lo sospettavano.'],
 ['Che cosa si sa oggi?','È una delle più antiche chiese romaniche ancora in piedi nel sud della Slovacchia. In Europa ce ne sono di molto più antiche. Ma poggia su pietre romane, e la ricerca non è finita.']];
 export const BOOK={tabs:['In breve','Quanto è certo?','Cronologia','Pianta','Quiz','Fonti'],
 v_t:'Una delle chiese più antiche dell’UE?',v_big:'Oggi niente lo dimostra. La chiesa attuale è della prima metà del XII secolo.',

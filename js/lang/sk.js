@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'Nový kostol',d:'Postavili ho z kamenných kvádrov, s tromi úzkymi oknami, južným portálom a kamennou emporou. Patrí k najmenším románskym kostolom na Slovensku.',k:'Múry, úzke okná, portál, pätka piliera empory a výklenok v stene.',r:'Strecha, oltár, maľba, zvonica, domy a ľudia.'},
 rom:{y:'1600',n:'Bez strechy',d:'Dedina sa v 16. storočí vyľudnila. Kostol bol dlhý čas ruinou bez strechy.',k:'Že spustol, a stopy ohňa na múroch.',r:'Ako veľmi sa múry rozpadli, rastliny a pastieri.'},
 bar:{y:'1776',n:'Barokový kostol',d:'Gróf František Gyulai ho dal v 20. rokoch 18. storočia opraviť, v roku 1776 ho barokovo prestavali. Dostal veľké okná a západný vchod.',k:'Okná, západný vchod, drevená empora, predsieň a nápis z roku 1776.',r:'Tvar predsiene, farba omietky, nábytok a ľudia.'},
-saj:{y:'2015',n:'Žltý kostol',d:'Takto ho poznali dnešní obyvatelia: žltá omietka, oranžová škridla, vežička na streche. Nikto netušil, čo je pod omietkou.',k:'Vonkajší vzhľad kostola podľa fotografií.',r:'Drobné detaily a tvar okolitých domov.'},
+saj:{y:'2015',n:'Žltý kostol',d:'Takto ho poznali dnešní obyvatelia: žltá omietka, oranžová škridla, vežička na streche. Málokto tušil, čo je pod omietkou.',k:'Vonkajší vzhľad kostola podľa fotografií.',r:'Drobné detaily a tvar okolitých domov.'},
 ma:{y:'Dnes',n:'Holý kameň',d:'Omietku odstránili a staré múry opäť vidno. Práce sa v roku 2024 zastavili pre nedostatok peňazí. V lete 2026 opravovali kamene južnej steny.',k:'Kamenné múry, nová strecha, zamurovaný portál a úzke okno.',r:'Presná kresba kameňov: podobná, nie však zameraná kameň po kameni.'}};
 export const SPOT={
 kvader:['Múry z kvádrov','Veľké, dobre opracované bloky zo sopečného tufu. Rovnaký druh kameňa použili aj v Bíni. Na dedinský kostol to bola drahá práca.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Ruina pri Dunaji','V 16. storočí sa dedina vyľudnila. Kostol stál takmer dvesto rokov bez strechy. Múry vydržali.'],
 ['Sviatok svätého Vendelína','V roku 1776 ho prestavali a dostal veľké okná. Vendelín je patrón pastierov, ľudia sem teda mohli priviesť aj zvieratá na požehnanie. Výjav je naša rekonštrukcia.'],
 ['Barokový interiér','Biele steny, svetlé okná a na oltári obraz svätého Vendelína. Letopočet 1776 na klenbe vidno dodnes.'],
-['Žltý kostol','Takto vyzeral v roku 2015. Pod omietkou bol stredoveký múr, pod podlahou rímske kamene. Nikto o tom nevedel.'],
+['Žltý kostol','Takto vyzeral v roku 2015. Pod omietkou bol stredoveký múr, pod podlahou rímske kamene. Málokto to tušil.'],
 ['Čo vieme dnes?','Je to jeden z najstarších stojacich románskych kostolov na južnom Slovensku. V Európe sú aj oveľa staršie. Stojí však na rímskych kameňoch a výskum sa ešte neskončil.']];
 export const BOOK={tabs:['Stručne','Aké je to isté?','Časová os','Pôdorys','Kvíz','Zdroje'],
 v_t:'Jeden z najstarších kostolov v EÚ?',v_big:'Dnes to nič nedokazuje. Terajší kostol pochádza z prvej polovice 12. storočia.',

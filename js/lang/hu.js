@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'Az új templom',d:'Kváderkövekből épült, három résablakkal, déli kapuval és kőkarzattal. Szlovákia egyik legkisebb román kori temploma.',k:'A falak, az ablakrések, a kapu, a karzat pillérlába és a falfülke.',r:'A tető, az oltár, a festés, a harangláb, a házak és az emberek.'},
 rom:{y:'1600',n:'Tető nélkül',d:'A falu a 16. században elnéptelenedett. A templom hosszú időre tető nélküli rom lett.',k:'A rommá válás és a tűz nyomai a falakon.',r:'A falak pusztulásának mértéke, a növények és a pásztorok.'},
 bar:{y:'1776',n:'Barokk templom',d:'Gróf Gyulai Ferenc az 1720-as években helyreállíttatta, 1776-ban barokk stílusban átépítették. Nagy ablakokat és nyugati ajtót kapott.',k:'Az ablakok, a nyugati ajtó, a fakarzat, az előtér és az 1776-os felirat.',r:'Az előtér alakja, a vakolat színe, a bútorok és az emberek.'},
-saj:{y:'2015',n:'Sárga templom',d:'Így ismerték a mai pátiak: sárga vakolat, narancssárga cserép, kis torony a tetőn. Senki sem sejtette, mi van a vakolat alatt.',k:'A templom külseje, fényképek alapján.',r:'Apró részletek és a környező házak alakja.'},
+saj:{y:'2015',n:'Sárga templom',d:'Így ismerték a mai pátiak: sárga vakolat, narancssárga cserép, kis torony a tetőn. Kevesen sejtették, mi van a vakolat alatt.',k:'A templom külseje, fényképek alapján.',r:'Apró részletek és a környező házak alakja.'},
 ma:{y:'Ma',n:'Csupasz kő',d:'A vakolatot leverték, a régi falak újra látszanak. A munka 2024-ben pénz híján leállt, 2026 nyarán a déli fal köveit javították.',k:'A kváderfalak, az új tető, a befalazott kapu és résablak.',r:'A kövek pontos rajza: hasonló, de nem kőről kőre mért.'}};
 export const SPOT={
 kvader:['Kváderfalak','Nagy, jól faragott tömbök vulkáni tufából. Ugyanilyen követ használtak Bényben is. Egy falusi templomnál ez drága munka volt.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Rom a Duna mellett','A 16. században a falu elnéptelenedett. A templom csaknem kétszáz évig tető nélkül állt. A falai kitartottak.'],
 ['Szent Vendel napja','1776-ban átépítették, nagy ablakokat kapott. Vendel a pásztorok szentje, ezért az állatokat is elhozhatták megáldani. A jelenet a mi rekonstrukciónk.'],
 ['A barokk belső','Fehér falak, világos ablakok, az oltáron Szent Vendel képe. A boltozaton az 1776-os évszám ma is olvasható.'],
-['A sárga templom','Így nézett ki 2015-ben. A vakolat alatt ott volt a középkori fal, a padló alatt a római kövek. Senki sem tudta.'],
+['A sárga templom','Így nézett ki 2015-ben. A vakolat alatt ott volt a középkori fal, a padló alatt a római kövek. Kevesen sejtették.'],
 ['Mit tudunk ma?','Dél-Szlovákia egyik legrégebbi álló román kori temploma. Európában vannak sokkal régebbiek is. Az alapjában viszont római kövek vannak, és a kutatás még nem ért véget.']];
 export const BOOK={tabs:['Röviden','Mennyire biztos?','Idővonal','Alaprajz','Kvíz','Források'],
 v_t:'Az EU egyik legrégebbi temploma?',v_big:'Ezt ma semmi sem bizonyítja. A mai templom a 12. század első feléből való.',

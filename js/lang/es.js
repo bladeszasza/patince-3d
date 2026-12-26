@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'La iglesia nueva',d:'Se construyó con sillares, tres ventanas estrechas, una puerta al sur y una tribuna de piedra. Es una de las iglesias románicas más pequeñas de Eslovaquia.',k:'Los muros, las ventanas estrechas, la puerta, el pie del pilar de la tribuna y el nicho.',r:'El tejado, el altar, la pintura, el campanil de madera, las casas y las personas.'},
 rom:{y:'1600',n:'Sin tejado',d:'El pueblo quedó despoblado en el siglo XVI. Durante mucho tiempo la iglesia fue una ruina sin tejado.',k:'Que quedó en ruinas, y las marcas del fuego en los muros.',r:'Cuánto se habían derrumbado los muros, las plantas y los pastores.'},
 bar:{y:'1776',n:'Iglesia barroca',d:'El conde Ferenc Gyulai la hizo reparar en la década de 1720, y en 1776 se reformó en estilo barroco. Ganó ventanas grandes y una puerta al oeste.',k:'Las ventanas, la puerta oeste, la tribuna de madera, el atrio y la inscripción de 1776.',r:'La forma del atrio, el color del revoque, los muebles y las personas.'},
-saj:{y:'2015',n:'Iglesia amarilla',d:'Así la conocían los vecinos: revoque amarillo, tejas naranjas y una torrecilla en el tejado. Nadie imaginaba lo que había debajo.',k:'El exterior de la iglesia, según fotografías.',r:'Pequeños detalles y la forma de las casas vecinas.'},
+saj:{y:'2015',n:'Iglesia amarilla',d:'Así la conocían los vecinos: revoque amarillo, tejas naranjas y una torrecilla en el tejado. Pocos imaginaban lo que había debajo.',k:'El exterior de la iglesia, según fotografías.',r:'Pequeños detalles y la forma de las casas vecinas.'},
 ma:{y:'Hoy',n:'Piedra desnuda',d:'Se quitó el revoque y los muros antiguos vuelven a verse. En 2024 la obra se paró por falta de dinero. En el verano de 2026 se reparaban las piedras del muro sur.',k:'Los muros de sillares, el tejado nuevo, la puerta y la ventana tapiadas.',r:'El dibujo exacto de las piedras: parecido, pero no medido piedra a piedra.'}};
 export const SPOT={
 kvader:['Muros de sillares','Bloques grandes y bien tallados de toba volcánica. En Bíňa se usó el mismo tipo de piedra. Para una iglesia de pueblo era una obra cara.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Una ruina junto al Danubio','En el siglo XVI el pueblo quedó vacío. La iglesia estuvo casi doscientos años sin tejado. Los muros resistieron.'],
 ['El día de san Wendelino','En 1776 se reformó y ganó ventanas grandes. Wendelino es el santo de los pastores, así que quizá traían también a los animales para bendecirlos. La escena es una reconstrucción nuestra.'],
 ['El interior barroco','Paredes blancas, ventanas luminosas y san Wendelino en el altar. En la bóveda aún se lee el año 1776.'],
-['La iglesia amarilla','Así era en 2015. Bajo el revoque estaba el muro medieval, y bajo el suelo, las piedras romanas. Nadie lo sabía.'],
+['La iglesia amarilla','Así era en 2015. Bajo el revoque estaba el muro medieval, y bajo el suelo, las piedras romanas. Pocos lo sospechaban.'],
 ['¿Qué sabemos hoy?','Es una de las iglesias románicas más antiguas que siguen en pie en el sur de Eslovaquia. En Europa las hay mucho más viejas. Pero descansa sobre piedras romanas, y la investigación no ha terminado.']];
 export const BOOK={tabs:['En breve','¿Es seguro?','Cronología','Planta','Preguntas','Fuentes'],
 v_t:'¿Una de las iglesias más antiguas de la UE?',v_big:'Hoy nada lo demuestra. La iglesia actual es de la primera mitad del siglo XII.',

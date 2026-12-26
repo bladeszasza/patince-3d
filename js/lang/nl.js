@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'De nieuwe kerk',d:'Gebouwd van blokken natuursteen, met drie smalle vensters, een zuiddeur en een stenen galerij. Het is een van de kleinste romaanse kerken van Slowakije.',k:'De muren, de smalle vensters, de deur, de voet van de galerijpijler en de muurnis.',r:'Het dak, het altaar, de schildering, de klokkenstoel, de huizen en de mensen.'},
 rom:{y:'1600',n:'Zonder dak',d:'Het dorp raakte in de 16e eeuw verlaten. De kerk was lange tijd een ruïne zonder dak.',k:'Dat ze in verval raakte, en de brandsporen op de muren.',r:'Hoe ver de muren waren afgebrokkeld, de planten en de herders.'},
 bar:{y:'1776',n:'Barokke kerk',d:'Graaf Ferenc Gyulai liet haar in de jaren 1720 herstellen, in 1776 werd ze barok verbouwd. Ze kreeg grote vensters en een westdeur.',k:'De vensters, de westdeur, de houten galerij, het portaal en het opschrift uit 1776.',r:'De vorm van het portaal, de kleur van het pleister, de meubels en de mensen.'},
-saj:{y:'2015',n:'Gele kerk',d:'Zo kenden de dorpelingen haar: geel pleister, oranje pannen, een torentje op het dak. Niemand vermoedde wat eronder zat.',k:'De buitenkant van de kerk, naar foto’s.',r:'Kleine details en de vorm van de huizen eromheen.'},
+saj:{y:'2015',n:'Gele kerk',d:'Zo kenden de dorpelingen haar: geel pleister, oranje pannen, een torentje op het dak. Weinigen vermoedden wat eronder zat.',k:'De buitenkant van de kerk, naar foto’s.',r:'Kleine details en de vorm van de huizen eromheen.'},
 ma:{y:'Nu',n:'Kale steen',d:'Het pleister is eraf en de oude muren zijn weer te zien. In 2024 stopte het werk door geldgebrek. In de zomer van 2026 werden de stenen van de zuidmuur hersteld.',k:'De stenen muren, het nieuwe dak, de dichtgemetselde deur en het smalle venster.',r:'Het precieze steenpatroon: het lijkt erop, maar is niet steen voor steen gemeten.'}};
 export const SPOT={
 kvader:['Muren van steenblokken','Grote, goed gehakte blokken vulkanische tuf. In Bíňa werd dezelfde soort steen gebruikt. Voor een dorpskerk was dat duur werk.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Een ruïne bij de Donau','In de 16e eeuw raakte het dorp verlaten. De kerk stond bijna tweehonderd jaar zonder dak. De muren hielden stand.'],
 ['De dag van Sint-Wendelinus','In 1776 werd ze verbouwd en kreeg ze grote vensters. Wendelinus is de heilige van de herders, dus misschien kwamen ook de dieren voor een zegen. Het tafereel is onze reconstructie.'],
 ['Het barokke interieur','Witte muren, lichte vensters en Sint-Wendelinus op het altaar. Het jaartal 1776 is op het gewelf nog te lezen.'],
-['De gele kerk','Zo zag ze er in 2015 uit. Onder het pleister zat de middeleeuwse muur, onder de vloer lagen de Romeinse stenen. Niemand wist het.'],
+['De gele kerk','Zo zag ze er in 2015 uit. Onder het pleister zat de middeleeuwse muur, onder de vloer lagen de Romeinse stenen. Weinigen vermoedden dat.'],
 ['Wat weten we nu?','Het is een van de oudste romaanse kerken die in het zuiden van Slowakije nog staan. In Europa zijn er veel oudere. Maar ze rust op Romeinse stenen, en het onderzoek is nog niet klaar.']];
 export const BOOK={tabs:['In het kort','Hoe zeker is het?','Tijdlijn','Plattegrond','Quiz','Bronnen'],
 v_t:'Een van de oudste kerken van de EU?',v_big:'Daar is nu geen bewijs voor. De huidige kerk is van de eerste helft van de 12e eeuw.',

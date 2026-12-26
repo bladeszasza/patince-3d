@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'The new church',d:'Built of squared stone, with three slit windows, a south door and a stone gallery. It is one of the smallest Romanesque churches in Slovakia.',k:'The walls, slit windows, door, the foot of the gallery pillar and the wall niche.',r:'The roof, altar, painting, bell frame, houses and people.'},
 rom:{y:'1600',n:'Without a roof',d:'The village was deserted in the 16th century. For a long time the church was a roofless ruin.',k:'That it fell into ruin, and the marks of fire on the walls.',r:'How far the walls had crumbled, the plants and the shepherds.'},
 bar:{y:'1776',n:'Baroque church',d:'Count Ferenc Gyulai had it repaired in the 1720s, and in 1776 it was rebuilt in Baroque style. It gained large windows and a west door.',k:'The windows, west door, wooden gallery, porch and the inscription of 1776.',r:'The shape of the porch, the colour of the plaster, the furniture and the people.'},
-saj:{y:'2015',n:'Yellow church',d:'This is how today’s villagers knew it: yellow plaster, orange tiles, a little turret on the roof. Nobody guessed what lay under the plaster.',k:'The outside of the church, from photographs.',r:'Small details and the shapes of the houses around it.'},
+saj:{y:'2015',n:'Yellow church',d:'This is how today’s villagers knew it: yellow plaster, orange tiles, a little turret on the roof. Few people guessed what lay under the plaster.',k:'The outside of the church, from photographs.',r:'Small details and the shapes of the houses around it.'},
 ma:{y:'Now',n:'Bare stone',d:'The plaster is off and the old walls can be seen again. Work stopped in 2024 for lack of money. In summer 2026 the stones of the south wall were being repaired.',k:'The stone walls, the new roof, the walled-up door and slit window.',r:'The exact pattern of the stones: similar, but not measured one by one.'}};
 export const SPOT={
 kvader:['Walls of squared stone','Large, well-cut blocks of volcanic tuff. The same kind of stone was used at Bíňa. For a village church this was costly work.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['A ruin by the Danube','In the 16th century the village was deserted. The church stood without a roof for almost two hundred years. Its walls held.'],
 ['St Wendelin’s day','In 1776 it was rebuilt with large windows. Wendelin is the saint of shepherds, so people may have brought their animals to be blessed. The scene is our reconstruction.'],
 ['The Baroque interior','White walls, bright windows, and St Wendelin on the altar. The year 1776 can still be read on the vault.'],
-['The yellow church','This is how it looked in 2015. The medieval wall was under the plaster and the Roman stones were under the floor. Nobody knew.'],
+['The yellow church','This is how it looked in 2015. The medieval wall was under the plaster and the Roman stones were under the floor. Few people guessed.'],
 ['What do we know today?','It is one of the oldest Romanesque churches still standing in southern Slovakia. Europe has much older ones. But it rests on Roman stones, and the research is not over.']];
 export const BOOK={tabs:['In short','How certain is it?','Timeline','Plan','Quiz','Sources'],
 v_t:'One of the oldest churches in the EU?',v_big:'Nothing proves that today. The present church dates from the first half of the 12th century.',

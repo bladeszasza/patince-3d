@@ -12,7 +12,7 @@ export const ERA={
 r50:{y:'1150',n:'Die neue Kirche',d:'Aus Quadern gebaut, mit drei Schlitzfenstern, einem Südportal und einer steinernen Empore. Sie ist eine der kleinsten romanischen Kirchen der Slowakei.',k:'Mauern, Schlitzfenster, Portal, Fuß des Emporenpfeilers und Wandnische.',r:'Dach, Altar, Malerei, Glockengerüst, Häuser und Menschen.'},
 rom:{y:'1600',n:'Ohne Dach',d:'Das Dorf wurde im 16. Jahrhundert verlassen. Lange Zeit war die Kirche eine Ruine ohne Dach.',k:'Dass sie verfiel, und die Brandspuren an den Mauern.',r:'Wie stark die Mauern zerfallen waren, die Pflanzen und die Hirten.'},
 bar:{y:'1776',n:'Barocke Kirche',d:'Graf Ferenc Gyulai ließ sie in den 1720er Jahren instand setzen, 1776 wurde sie barock umgebaut. Sie bekam große Fenster und eine Westtür.',k:'Fenster, Westtür, Holzempore, Vorhalle und die Inschrift von 1776.',r:'Form der Vorhalle, Farbe des Putzes, Möbel und Menschen.'},
-saj:{y:'2015',n:'Gelbe Kirche',d:'So kannten sie die Leute im Dorf: gelber Putz, orange Ziegel, ein Türmchen auf dem Dach. Niemand ahnte, was unter dem Putz lag.',k:'Das Äußere der Kirche, nach Fotografien.',r:'Kleine Details und die Form der Häuser ringsum.'},
+saj:{y:'2015',n:'Gelbe Kirche',d:'So kannten sie die Leute im Dorf: gelber Putz, orange Ziegel, ein Türmchen auf dem Dach. Kaum jemand ahnte, was unter dem Putz lag.',k:'Das Äußere der Kirche, nach Fotografien.',r:'Kleine Details und die Form der Häuser ringsum.'},
 ma:{y:'Heute',n:'Blanker Stein',d:'Der Putz ist ab, die alten Mauern sind wieder zu sehen. 2024 ruhten die Arbeiten, weil Geld fehlte. Im Sommer 2026 wurden die Steine der Südwand ausgebessert.',k:'Quadermauern, neues Dach, zugemauertes Portal und Schlitzfenster.',r:'Das genaue Steinbild: ähnlich, aber nicht Stein für Stein vermessen.'}};
 export const SPOT={
 kvader:['Mauern aus Quadern','Große, sauber behauene Blöcke aus vulkanischem Tuff. Die gleiche Steinart wurde in Bíňa verwendet. Für eine Dorfkirche war das teure Arbeit.'],
@@ -61,7 +61,7 @@ export const STOP=[
 ['Eine Ruine an der Donau','Im 16. Jahrhundert wurde das Dorf verlassen. Fast zweihundert Jahre stand die Kirche ohne Dach. Die Mauern hielten.'],
 ['Am Wendelinstag','1776 wurde sie umgebaut und bekam große Fenster. Wendelin ist der Heilige der Hirten, also brachte man vielleicht auch Tiere zum Segnen. Die Szene ist unsere Rekonstruktion.'],
 ['Der barocke Innenraum','Weiße Wände, helle Fenster, am Altar der heilige Wendelin. Die Jahreszahl 1776 ist am Gewölbe noch heute zu lesen.'],
-['Die gelbe Kirche','So sah sie 2015 aus. Unter dem Putz lag die mittelalterliche Mauer, unter dem Boden lagen die römischen Steine. Niemand wusste davon.'],
+['Die gelbe Kirche','So sah sie 2015 aus. Unter dem Putz lag die mittelalterliche Mauer, unter dem Boden lagen die römischen Steine. Kaum jemand ahnte das.'],
 ['Was weiß man heute?','Sie ist eine der ältesten romanischen Kirchen, die in der Südslowakei noch stehen. In Europa gibt es viel ältere. Aber sie ruht auf römischen Steinen, und die Forschung ist noch nicht zu Ende.']];
 export const BOOK={tabs:['Kurz gesagt','Wie sicher ist das?','Zeitleiste','Grundriss','Quiz','Quellen'],
 v_t:'Eine der ältesten Kirchen der EU?',v_big:'Dafür gibt es heute keinen Beweis. Die jetzige Kirche stammt aus der ersten Hälfte des 12. Jahrhunderts.',

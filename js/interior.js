@@ -54,7 +54,7 @@ export function buildInterior(era,B,cand){const lv=LVL[era],f=lv.f,s=f+lv.sanc,r
     w(0,g,1,()=>{B.box('gold',ax+.3,y0+.012,-.17,ax+.6,y0+.40,.17,{bev:.014});B.lathe('gold',ax+.45,0,[[.2,y0+.40],[.16,y0+.45],[.09,y0+.5],[.02,y0+.54],[0,y0+.56]],14)});w(0,[.4,.12,.1],1,()=>B.box('plain',ax+.292,y0+.07,-.11,ax+.301,y0+.33,.11));cross(ax+.294,y0+.12,0,.16,g,'gold',.014);
     for(const[z,k]of[[-.72,.36],[-.46,.3],[.46,.3],[.72,.36]]){stick(ax+.4,y0+.012,z,k,'brass',[.9,.66,.32]);candle(ax+.4,y0+k+.01,z,.26,old?.46:.3)}book(ax+.14,y0+.014,.3,Math.PI/2-.3);
     // felirat a szentélyboltozaton
-    B.with({tint:[1,1,1],ev:0},()=>B.surf('med',(u,v)=>{const a=(u-.5)*1.02,b=lerp(.30,1.08,v);return[AC+Math.cos(a)*Math.cos(b)*(RI-.012),SPR+Math.sin(b)*(RISE-.012),Math.sin(a)*Math.cos(b)*(RI-.012)]},16,12,{flip:true}));
+    B.with({tint:[1,1,1],ev:0},()=>B.surf('med',(u,v)=>{const a=(u-.5)*1.02,b=lerp(.30,1.08,v);return[AC+Math.cos(a)*Math.cos(b)*(RI-.012),SPR+Math.sin(b)*(RISE-.012),Math.sin(a)*Math.cos(b)*(RI-.012)]},24,16));
     // csillár
     {const x=.55,y=2.95;chain(x,0,y+.3,CEIL);w(0,[.92,.68,.34],2,()=>{B.lathe('brass',x,0,[[0,y-.12],[.04,y-.09],[.03,y-.05],[.09,y+.02],[.1,y+.08],[.05,y+.15],[.03,y+.24],[.045,y+.3],[0,y+.34]],16);for(let i=0;i<6;i++){const a=i*Math.PI/3+.3,c=Math.cos(a),d=Math.sin(a);let q=[x+c*.08,y+.05,d*.08];for(let k=1;k<=6;k++){const t=k/6,p=[x+c*(.08+.32*t),y+.05-Math.sin(t*Math.PI)*.1+t*t*.06,d*(.08+.32*t)];B.beam('brass',q,p,.013);q=p}B.lathe('brass',q[0],q[2],[[0,q[1]-.01],[.035,q[1]+.005],[.036,q[1]+.015],[.012,q[1]+.02],[.012,q[1]+.04]],10)}});for(let i=0;i<6;i++){const a=i*Math.PI/3+.3;w(0,[1.1,1.04,.9],2,()=>B.cyl('plain',x+Math.cos(a)*.4,y+.13,Math.sin(a)*.4,.011,.01,.1,7));cand.push([x+Math.cos(a)*.4,y+.26,Math.sin(a)*.4,i===0?1.5:0])}cand[cand.length-6][4]=[x,y+.3,0]}
     // padok
@@ -79,7 +79,7 @@ export function buildInterior(era,B,cand){const lv=LVL[era],f=lv.f,s=f+lv.sanc,r
     {const x=2.1,z=1.35;w(0,[.85,.6,.12],2,()=>{for(let i=0;i<3;i++){const a=i*2.094;B.beam('iron',[x+Math.cos(a)*.35,f,z+Math.sin(a)*.35],[x,f+1.0,z],.022)}B.cyl('iron',x,f+.95,z,.014,.014,.62,8);B.box('iron',x-.05,f+1.5,z-.13,x+.03,f+1.72,z+.13,{bev:.01})});w(0,[1.6,1.5,1.2],2,()=>B.box('plain',x-.058,f+1.52,z-.11,x-.05,f+1.70,z+.11));cand.push([x-.35,f+1.62,z-.2,1.5,[x-.5,f+1.6,z-.3],1])}
     w(0,[1,1,1],2,()=>{for(let i=0;i<5;i++)w(0,i%2?[.95,.95,.95]:[.75,.12,.1],2,()=>B.box('plain',-.62,f+.02+i*.2,1.78,-.58,f+.22+i*.2,1.82))});
     // 1776-os felirat a boltozaton: ma is megvan
-    B.with({tint:[.98,.95,.9],ev:0},()=>B.surf('med',(u,v)=>{const a=(u-.5)*1.02,b=lerp(.30,1.08,v);return[AC+Math.cos(a)*Math.cos(b)*(RI-.012),SPR+Math.sin(b)*(RISE-.012),Math.sin(a)*Math.cos(b)*(RI-.012)]},16,12,{flip:true}));
+    B.with({tint:[.98,.95,.9],ev:0},()=>B.surf('med',(u,v)=>{const a=(u-.5)*1.02,b=lerp(.30,1.08,v);return[AC+Math.cos(a)*Math.cos(b)*(RI-.012),SPR+Math.sin(b)*(RISE-.012),Math.sin(a)*Math.cos(b)*(RI-.012)]},24,16));
     // a karzatpillér feltárt, nyolcszögű lábazata
     w(0,[.98,.9,.78],1,()=>{B.box('roman',GAL-.27,f-.2,-.27,GAL+.27,f-.03,.27,{bev:.03});B.lathe('roman',GAL,0,[[.255,f-.03],[.25,f+.02],[.205,f+.075],[.215,f+.11],[.19,f+.16],[0,f+.15]],8,{a0:Math.PI/8,a1:Math.PI*2+Math.PI/8,flat:true,smooth:false})})}
 }
