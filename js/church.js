@@ -144,7 +144,7 @@ function roof(era,R){const o=ROOF[era],ov=.3,og=.22,ny=1/Math.hypot(1,PITCH),nz=
       // deszkázat alul
       const q=(u,v)=>{const p=S(u,v);return[p[0],p[1]-.03*ny,p[2]-.03*nz*s]};R.with({tint:[.72,.62,.5],o:.83},()=>R.quad('wood',q(1,0),q(0,0),q(0,1),q(1,1),[[0,0],[0,7.5],[H,7.5],[H,0]]))}
     // gerinc
-    for(let i=0;i<22;i++){const a=lerp(x0,x1,i/22),b=lerp(x0,x1,(i+1)/22)+.03,t=o.c(R.r(),R.r());R.with({tint:t,o:.985},()=>{if(o.m==='clay'){const g=new THREE.CylinderGeometry(.115,.125,b-a,10,1,true,-Math.PI*.62,Math.PI*1.24).rotateZ(-Math.PI/2);g.translate((a+b)/2,yr-.035,0);R.geom('clay',g)}else for(const s of[1,-1])R.beam('wood',[a,yr+.045-.05,s*.06],[b,yr+.045-.05,s*.06],.17,.025)})}
+    for(let i=0;i<22;i++){const a=lerp(x0,x1,i/22),b=lerp(x0,x1,(i+1)/22)+.03,t=o.c(R.r(),R.r());R.with({tint:t,o:.985},()=>{if(o.m==='clay'){const g=new THREE.CylinderGeometry(.115,.125,b-a,10,1,true,-Math.PI*1.12,Math.PI*1.24).rotateZ(-Math.PI/2);g.translate((a+b)/2,yr-.035,0);R.geom('clay',g)}else for(const s of[1,-1])R.beam('wood',[a,yr+.045-.05,s*.06],[b,yr+.045-.05,s*.06],.17,.025)})}
     // szarufák, torokgerendák, kötőgerendák
     R.with({tint:era==='ma'?[1.25,1.08,.86]:[.92,.78,.62]},()=>{for(let i=0;i<8;i++){const x=lerp(XW+.7,XE-.7,i/7);for(const s of[1,-1])R.with({o:.78+i*.004},()=>R.beam('wood',[x,ye-.12,s*(ZO+ov-.06)],[x,yr-.17,s*.02],.11,.14));R.with({o:.8},()=>R.beam('wood',[x,6.55,-1.18],[x,6.55,1.18],.09,.12));if(i%2===0)R.with({o:.765},()=>R.beam('wood',[x,EAVE+.09,-ZO+.12],[x,EAVE+.09,ZO-.12],.14,.17))}
       for(const s of[1,-1])R.with({o:.76},()=>R.beam('wood',[XW+.1,EAVE+.06,s*(ZO-.3)],[XE-.1,EAVE+.06,s*(ZO-.3)],.15,.13));
